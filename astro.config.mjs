@@ -13,6 +13,10 @@ export default defineConfig({
   },
 
   site: "https://virgil-gayte.me",
+  trailingSlash: "always",
+  build: {
+    format: "directory",
+  },
   output: 'server', // Active le mode Server-Side Rendering (SSR)
   adapter: node({
     mode: "standalone", // Génère un serveur prêt à l'emploi

@@ -17,7 +17,18 @@ const {
 
 // Fallback for Astro.site during development
 const siteUrl = Astro.site?.toString() || "http://localhost:4321";
-const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+
+let pathname = Astro.url.pathname;
+// Remove index.html if present
+if (pathname.endsWith('index.html')) {
+  pathname = pathname.replace('index.html', '');
+}
+// Ensure trailing slash for consistent canonicals
+if (!pathname.endsWith('/')) {
+  pathname += '/';
+}
+
+const canonicalURL = new URL(pathname, siteUrl);
 const ogImageURL = new URL(image, siteUrl);
 ---
 
