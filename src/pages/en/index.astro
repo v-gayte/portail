@@ -17,8 +17,8 @@ const t = useTranslations(lang);
 ---
 
 <MainLayout
-  title="Portal | GAYTE Virgil"
-  description="Vintage-tech portal to Virgil Gayte's creative ecosystem. Explore my projects, journey, and creations."
+  title="Virgil Gayte | Technical Hub & Portal"
+  description="Central hub of Virgil Gayte, Computer Science Engineering student (CESI Lyon & Multimedia University). Download my resume, explore self-hosted apps, and connect."
   lang={lang}
 >
   <main
@@ -36,9 +36,9 @@ const t = useTranslations(lang);
         <p
           class="text-lg md:text-xl text-vintage-cream-dark max-w-2xl font-sans"
         >
-          Welcome to my space. Here you can find
-          <br />
-          my projects, my ideas, my journey, and ways to contact me.
+          Welcome to my hub. Find quick access to my resume,
+          <br class="hidden md:inline" />
+          self-hosted web services, engineering background, and direct contact links.
         </p>
 
         <!-- Language Selector -->
@@ -52,6 +52,7 @@ const t = useTranslations(lang);
           </a>
           <a
             href="/en/"
+            aria-current="page"
             class="px-4 py-2 bg-accent-amber text-warm-grey font-sans font-semibold rounded hover:bg-vintage-amber-light transition-colors"
             data-hoverable
           >
@@ -64,17 +65,13 @@ const t = useTranslations(lang);
       <div
         class="narrative-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 auto-rows-[140px] gap-5 md:gap-6"
       >
-        <!-- Line 1-2: Flagship (3x2) + CV (1x1) -->
-        <!-- Line 2: Flagship (cont.) + TechStack (1x1) -->
         <FlagshipTile lang={lang} />
         <CvDiskTile lang={lang} />
         <TechStackTile lang={lang} />
 
-        <!-- Line 3: Identity (2x1) + Workshop (2x1) -->
         <IdentityTile lang={lang} />
         <WorkshopTile lang={lang} />
 
-        <!-- Line 4: Visitor (1x1) + Contact (2x1) + Status (1x1) -->
         <VisitorCounterTile lang={lang} />
         <SocialFlowTile lang={lang} />
         <StatusTile lang={lang} />
@@ -91,32 +88,71 @@ const t = useTranslations(lang);
           <p class="text-vintage-cream-dark text-sm font-sans">
             {t("footer.rights")}
           </p>
-          <div class="flex gap-4 text-sm text-vintage-cream-dark font-sans">
-            <a
-              href="#"
-              class="hover:text-accent-amber transition-colors"
-              data-hoverable>{t("footer.legal")}</a
+          <div class="flex gap-4 text-sm text-vintage-cream-dark font-sans items-center">
+            <button
+              type="button"
+              id="open-legal"
+              class="hover:text-accent-amber transition-colors cursor-pointer bg-transparent border-0 p-0"
+              data-hoverable
             >
+              {t("footer.legal")}
+            </button>
             <span>•</span>
             <a
-              href="#"
+              href="https://portfolio.virgil-gayte.me/en/contact/"
               class="hover:text-accent-amber transition-colors"
-              data-hoverable>{t("footer.contact")}</a
+              data-hoverable
             >
+              {t("footer.contact")}
+            </a>
           </div>
         </div>
       </footer>
     </div>
   </main>
+
+  <!-- Legal Modal -->
+  <dialog
+    id="legal-dialog"
+    class="m-auto bg-vintage-grey text-text-cream border border-white/25 rounded-xl p-6 max-w-md w-[90%] backdrop:bg-black/70 shadow-2xl"
+  >
+    <h3 class="text-xl font-slab font-bold text-accent-amber mb-4">
+      {t("legal.title")}
+    </h3>
+    <div class="space-y-2.5 text-sm font-sans text-vintage-cream-dark">
+      <p>{t("legal.editor")}</p>
+      <p>{t("legal.hosting")}</p>
+      <p>{t("legal.privacy")}</p>
+    </div>
+    <div class="mt-6 flex justify-end">
+      <button
+        type="button"
+        id="close-legal"
+        class="px-4 py-2 bg-accent-amber text-warm-grey font-sans font-semibold text-sm rounded hover:bg-vintage-amber-light transition-colors cursor-pointer"
+      >
+        {t("legal.close")}
+      </button>
+    </div>
+  </dialog>
 </MainLayout>
 
+<script>
+  const dialog = document.getElementById("legal-dialog") as HTMLDialogElement | null;
+  const openBtn = document.getElementById("open-legal");
+  const closeBtn = document.getElementById("close-legal");
+
+  openBtn?.addEventListener("click", () => dialog?.showModal());
+  closeBtn?.addEventListener("click", () => dialog?.close());
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
+
 <style>
-  /* Force uniform heights for tiles */
   .narrative-grid > * {
     min-height: 100%;
   }
 
-  /* Ensure proper grid behavior on different screen sizes */
   @media (max-width: 768px) {
     .narrative-grid {
       display: flex;

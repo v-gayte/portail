@@ -1,5 +1,5 @@
 User-agent: *
-Disallow: /CV.pdf
+Disallow: /*.pdf
 Allow: /
 
 Sitemap: https://virgil-gayte.me/sitemap-index.xml

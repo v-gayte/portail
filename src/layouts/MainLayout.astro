@@ -9,27 +9,44 @@ interface Props {
 }
 
 const {
-  title = "Portail ",
-  description = "Portfolio de Virgil",
+  title = "Portail | Virgil Gayte",
+  description = "Portail officiel de Virgil Gayte, élève-ingénieur en informatique (CESI Lyon / Multimedia University). Accès rapide à mon CV, mes projets déployés et mes coordonnées.",
   lang = "fr",
-  image = "/og-image.jpg",
+  image,
 } = Astro.props;
 
-// Fallback for Astro.site during development
-const siteUrl = Astro.site?.toString() || "http://localhost:4321";
+const siteUrl = Astro.site?.toString() || "https://virgil-gayte.me";
 
 let pathname = Astro.url.pathname;
-// Remove index.html if present
-if (pathname.endsWith('index.html')) {
-  pathname = pathname.replace('index.html', '');
+if (pathname.endsWith("index.html")) {
+  pathname = pathname.replace("index.html", "");
 }
-// Ensure trailing slash for consistent canonicals
-if (!pathname.endsWith('/')) {
-  pathname += '/';
+if (!pathname.endsWith("/")) {
+  pathname += "/";
 }
 
 const canonicalURL = new URL(pathname, siteUrl);
-const ogImageURL = new URL(image, siteUrl);
+const ogImageURL = image ? new URL(image, siteUrl) : null;
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Virgil Gayte",
+  url: "https://virgil-gayte.me/fr/",
+  jobTitle:
+    lang === "fr"
+      ? "Élève-ingénieur en Informatique (Développement Logiciel & Data)"
+      : "Computer Science Engineering Student (Software Development & Data)",
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "CESI École d'Ingénieurs" },
+    { "@type": "CollegeOrUniversity", name: "Multimedia University (MMU)" },
+  ],
+  sameAs: [
+    "https://portfolio.virgil-gayte.me/fr/",
+    "https://www.linkedin.com/in/virgil-gayte/",
+    "https://github.com/v-gayte",
+  ],
+};
 ---
 
 <!doctype html>
@@ -49,21 +66,22 @@ const ogImageURL = new URL(image, siteUrl);
     <link rel="alternate" hreflang="en" href={new URL("/en/", siteUrl)} />
     <link rel="alternate" hreflang="x-default" href={new URL("/fr/", siteUrl)} />
 
-    <!-- Open Graph / Facebook - Cinematic Theme -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImageURL} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:card" content={ogImageURL ? "summary_large_image" : "summary"} />
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImageURL} />
+    {ogImageURL && <meta property="twitter:image" content={ogImageURL} />}
+
+    <!-- Structured Data (Entity Hub) -->
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
     <!-- Fonts - Roboto Slab & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -86,7 +104,7 @@ const ogImageURL = new URL(image, siteUrl);
         font-family:
           "Inter", "Geist Sans", ui-sans-serif, system-ui, sans-serif;
         background-color: #1a1a1b;
-        color: #f5f5dc;
+        color: #fafafa;
         line-height: 1.6;
         overflow-x: hidden;
       }

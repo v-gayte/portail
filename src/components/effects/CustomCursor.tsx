@@ -48,7 +48,7 @@ export default function CustomCursor() {
           width: "32px",
           height: "32px",
           borderRadius: "50%",
-          border: "2px solid #ffbf00",
+          border: "2px solid #ffffff",
           pointerEvents: "none",
           zIndex: 10000,
           mixBlendMode: "difference",

@@ -1,17 +1,18 @@
 ---
-// TechStackTile - Tech stack list (1x1)
+// TechStackTile - Core engineering tech stack list (1x1)
 import { motion } from "framer-motion";
 import { useTranslations } from "../../i18n/ui";
 
 const { lang = "fr" } = Astro.props;
 const t = useTranslations(lang as "fr" | "en");
+const stack = ["Python", "C# / .NET", "SQL", "Linux · Coolify"];
 ---
 
 <motion.div
   client:load
   whileHover={{ y: -5, scale: 1.02 }}
   transition={{ type: "spring", stiffness: 300, damping: 20 }}
-  className="tech-tile col-span-1 row-span-1 bg-vintage-grey border-2 border-accent-amber/40 rounded-lg overflow-hidden relative group shadow-lg"
+  className="tech-tile col-span-1 row-span-1 bg-vintage-grey border border-white/15 hover:border-white/35 transition-colors rounded-lg overflow-hidden relative group shadow-lg"
 >
   <div
     class="absolute inset-0 bg-gradient-to-br from-accent-amber/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -27,26 +28,14 @@ const t = useTranslations(lang as "fr" | "en");
       </h4>
 
       <div class="grid grid-cols-2 gap-2 text-xs font-sans text-accent-amber">
-        <div
-          class="p-2 bg-accent-amber/10 border border-accent-amber/20 rounded text-center truncate"
-        >
-          Astro
-        </div>
-        <div
-          class="p-2 bg-accent-amber/10 border border-accent-amber/20 rounded text-center truncate"
-        >
-          React
-        </div>
-        <div
-          class="p-2 bg-accent-amber/10 border border-accent-amber/20 rounded text-center truncate"
-        >
-          Tailwind
-        </div>
-        <div
-          class="p-2 bg-accent-amber/10 border border-accent-amber/20 rounded text-center truncate"
-        >
-          TypeScript
-        </div>
+        {stack.map((item) => (
+          <div
+            class="p-2 bg-accent-amber/10 border border-accent-amber/20 rounded text-center truncate"
+            title={item}
+          >
+            {item}
+          </div>
+        ))}
       </div>
     </div>
   </div>
